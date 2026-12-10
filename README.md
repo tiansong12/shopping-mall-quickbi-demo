@@ -2,6 +2,7 @@
 
 本项目针对购物中心**“集团多项目管控 + 单项目穿透（项目 → 楼层 → 业态 → 品牌铺位）”**管理场景，沉淀了一套完整的业务调研文档、核心指标体系、商业管理方法论与阿里云 Quick BI 落地架构，并配套构建了高度还原 Quick BI 浅色商务工作台体验的高交互本地 Demo 原型。
 
+- **当前版本**：`v1.0.0`（查看 [CHANGELOG.md](CHANGELOG.md) | [GitHub Releases](https://github.com/tiansong12/shopping-mall-quickbi-demo/releases)）
 - **GitHub 仓库**：https://github.com/tiansong12/shopping-mall-quickbi-demo
 - **在线预览（GitHub Pages）**：https://tiansong12.github.io/shopping-mall-quickbi-demo/
 
@@ -12,6 +13,8 @@
 ```text
 shopping-mall-quickbi-demo/
 ├── .github/workflows/deploy-pages.yml            # GitHub Pages 自动构建与发布流水线
+├── .releaserc.yml                                # 版本发布配置（版本文件/Changelog规则）
+├── CHANGELOG.md                                  # 语义化版本变更日志
 ├── docs/                                         # 调研、方法论与环境部署文档包
 │   ├── 01-购物中心核心指标体系与计算逻辑.md          # 5大角色45项核心指标公式、口径、阈值与数据源
 │   ├── 02-分析维度与商业管理方法论.md               # 6大维度模型及NOI价值树/四象限/180-90-30管控法
@@ -69,3 +72,28 @@ npm run preview   # 本地预览生产构建产物
 ```
 
 > 详细的环境安装（macOS / Windows / nvm）、国内镜像源配置、GitHub Pages 与 Nginx 部署及常见故障排查，请查阅 **[docs/04-环境配置与部署说明.md](docs/04-环境配置与部署说明.md)**。
+
+---
+
+## 四、版本管理与发版规范
+
+本项目采用 **SemVer 语义化版本**（`主版本号.次版本号.修订号`，如 `v1.0.0`），并配置了 `.releaserc.yml` 与 `CHANGELOG.md` 规范管理：
+
+| 版本位 | 触发场景示例 |
+| :--- | :--- |
+| **MAJOR（主版本 `X.0.0`）** | 指标口径体系重大调整、看板或数仓架构不兼容重构 |
+| **MINOR（次版本 `1.X.0`）** | 新增看板专题、新增业务角色/维度、新增可视化图表或交互能力 |
+| **PATCH（修订号 `1.0.X`）** | 指标口径微调、仿真数据补充、界面 Bug 修复、调研或配置文档补充 |
+
+### 后续指定版本号更新流程
+当你完成改动并确定新版本号（例如 `1.1.0`）时，只需按以下步骤发布（或直接告诉我版本号，由我代为完成）：
+1. **更新版本号**：修改 `demo/package.json` 中的 `"version"` 字段为 `"1.1.0"`（页面右上/顶部徽标会自动读取同步）。
+2. **记录变更日志**：在 `CHANGELOG.md` 顶部新增 `## 1.1.0 - YYYY-MM-DD` 章节记录改动内容。
+3. **提交并打附注标签**：
+   ```bash
+   git add .
+   git commit -m "chore: release v1.1.0"
+   git tag -a v1.1.0 -m "Release v1.1.0"
+   git push origin main --follow-tags
+   ```
+4. **发布 GitHub Release & 自动更新 Pages**：推送 `main` 后 GitHub Actions 会自动刷新 GitHub Pages 在线版本；通过 `gh release create v1.1.0` 即可同步发布正式 Release。

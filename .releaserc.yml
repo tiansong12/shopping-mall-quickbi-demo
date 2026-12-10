@@ -1,0 +1,32 @@
+# 版本发布配置 (兼容 SemVer 与标准化发版流)
+
+version:
+  file: demo/package.json
+  path: $.version
+
+changelog:
+  files:
+    - path: CHANGELOG.md
+      lang: zh
+
+  sections:
+    feat: 新功能
+    fix: 修复
+    docs: 文档
+    refactor: 重构
+    perf: 性能优化
+    test: 测试
+    chore: null
+
+commit:
+  message: "chore: release v{version}"
+
+tag:
+  prefix: v
+  sign: false
+
+include:
+  - README.md
+  - CHANGELOG.md
+  - demo/package.json
+  - demo/package-lock.json

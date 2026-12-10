@@ -173,6 +173,9 @@ export function App() {
                 <span className="text-[13.5px] font-semibold text-qbi-dark truncate">
                   购物中心商业经营数据门户
                 </span>
+                <span className="px-1.5 py-0.5 rounded bg-qbi-primaryLight text-qbi-primary text-[10.5px] font-mono font-semibold">
+                  v{__APP_VERSION__}
+                </span>
               </div>
             </div>
           </div>
